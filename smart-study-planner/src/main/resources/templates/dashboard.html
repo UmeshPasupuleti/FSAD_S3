@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/study-planner.css}" />
+</head>
+<body>
+
+<div class="top-bar">
+    <a th:href="@{/login}" class="btn btn-dark">Login</a>
+    <a th:href="@{/logout}" class="btn btn-red">Logout</a>
+</div>
+
+<header class="header">
+    <h1>Plan your learning, <span>peacefully</span></h1>
+</header>
+
+<nav class="nav-bar">
+    <a th:href="@{/}">Create</a>
+    <a th:href="@{/plans}">Plans</a>
+    <a th:href="@{/dashboard}" class="active">Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <!-- STATS -->
+    <div class="stats-grid">
+        <div class="card">
+            <h2 th:text="${total}">0</h2>
+            <p>Total Plans</p>
+        </div>
+
+        <div class="card">
+            <h2 th:text="${subjectCount}">0</h2>
+            <p>Subjects</p>
+        </div>
+
+        <div class="card">
+            <h2 th:text="${hardCount}">0</h2>
+            <p>Hard Plans</p>
+        </div>
+    </div>
+
+    <!-- RECENT -->
+    <div class="card">
+        <h3>Recent Activity</h3>
+
+        <div th:each="plan : ${plans}">
+            <p th:text="${plan.subject}"></p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

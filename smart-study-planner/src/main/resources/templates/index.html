@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<link rel="stylesheet" href="/study-planner.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Study Planner — Plan Your Learning, Peacefully</title>
+    <link rel="stylesheet" th:href="@{/css/study-planner.css}" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+</head>
+<body>
+
+<!-- Top bar with auth buttons -->
+<div class="top-bar">
+    <a th:href="@{/login}" class="btn btn-sm btn-dark">Login</a>
+    <a th:href="@{/logout}" class="btn btn-sm btn-red">Logout</a>
+</div>
+
+<!-- Header -->
+<header class="header animate-in">
+    <div class="badge">🎓 Smart Study Planner</div>
+    <h1>Plan your learning, <span>peacefully</span></h1>
+    <p>Create focused study plans tailored to your pace and goals.</p>
+</header>
+
+<!-- Navigation -->
+<nav class="nav-bar animate-in animate-delay-1">
+    <div class="glass-card nav-pills">
+        <a th:href="@{/}" class="nav-pill active">🌿 Create</a>
+        <a th:href="@{/plans}" class="nav-pill">📋 Plans</a>
+        <a th:href="@{/dashboard}" class="nav-pill">📊 Dashboard</a>
+    </div>
+</nav>
+
+<!-- Create Form -->
+<main class="container" style="padding-bottom: 4rem;">
+    <div class="glass-card animate-in" style="padding: 2rem;">
+        <form th:action="@{/generate}" method="post">
+
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" class="form-input"
+                       placeholder="e.g., Linear Algebra, World History..." required />
+            </div>
+
+            <div class="form-group">
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty" name="difficulty" class="form-select">
+                    <option value="Easy">Easy</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">🌱 Generate Study Plan</button>
+        </form>
+    </div>
+</main>
+
+</body>
+</html>

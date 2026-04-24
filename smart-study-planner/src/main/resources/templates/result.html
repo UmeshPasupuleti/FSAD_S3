@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" href="/study-planner.css">
+    <title>Study Plan Result</title>
+</head>
+<body>
+
+<h2>Study Plan Generated ✅</h2>
+
+<p><b>Subject:</b> <span th:text="${subject}"></span></p>
+<p><b>Difficulty:</b> <span th:text="${difficulty}"></span></p>
+<p><b>Recommended Study Hours:</b> <span th:text="${hours}"></span> hours/day</p>
+
+<a href="/">Go Back</a>
+
+</body>
+</html>

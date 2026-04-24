@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Plans</title>
+    <link rel="stylesheet" th:href="@{/css/study-planner.css}" />
+</head>
+<body>
+
+<header class="header">
+    <h1>📋 Your Study Plans</h1>
+</header>
+
+<div class="container">
+
+    <div th:each="plan : ${plans}" class="card">
+
+        <h2 th:text="${plan.subject}">Subject</h2>
+
+        <p>
+            Difficulty:
+            <span th:text="${plan.difficulty}"></span>
+        </p>
+
+        <p>
+            ⏱ <span th:text="${plan.hours}"></span> hours/day
+        </p>
+
+        <a th:href="@{/delete/{id}(id=${plan.id})}" class="btn btn-red">
+            Delete
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
